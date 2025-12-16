@@ -52,14 +52,23 @@ export default function Home() {
                                 type="text"
                                 value={flightNum}
                                 onChange={(e) => setFlightNum(e.target.value)}
-                                placeholder="e.g. AA123"
+                                placeholder="Ex. AA123"
                                 className="input-glass"
+                                autoComplete="off"
                             />
-                            <button type="submit" disabled={loading} className="btn-primary">
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className={`btn-primary ${flightNum.trim() ? 'search-btn-animated' : ''}`}
+                                aria-label="Search"
+                            >
                                 {loading ? (
-                                    <div className="spinner"></div>
+                                    <div className="spinner" style={{ width: '20px', height: '20px', borderWidth: '2px' }}></div>
                                 ) : (
-                                    'Search'
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
                                 )}
                             </button>
                         </div>
