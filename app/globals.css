@@ -38,13 +38,18 @@ body {
   z-index: 10;
   position: relative;
   margin-bottom: 2rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .container-lg {
   width: 100%;
-  max-width: 800px;
+  max-width: 1000px; /* Significantly wider */
+  width: 90vw; /* Occupy 90% of viewport width on smaller screens */
   z-index: 10;
   position: relative;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .background-blob {
